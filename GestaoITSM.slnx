@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ITSM.API/ITSM.API.csproj" />
+  <Project Path="ITSM.Application/ITSM.Application.csproj" />
+  <Project Path="ITSM.Domain/ITSM.Domain.csproj" />
+  <Project Path="ITSM.Infraestructure/ITSM.Infraestructure.csproj" />
+</Solution>
