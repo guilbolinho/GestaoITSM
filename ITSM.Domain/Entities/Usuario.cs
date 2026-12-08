@@ -33,13 +33,12 @@
 
         public void Desativar()
         {
-            if (Ativo)
-            {
-                Ativo = false;
-            } else
+            if (!Ativo)
             {
                 throw new InvalidOperationException("Usuário já está desativado.");
             }
+
+            Ativo = false;
         }
     }
 }
