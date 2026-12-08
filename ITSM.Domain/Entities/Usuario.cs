@@ -1,18 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ITSM.Domain.Entities
+﻿namespace ITSM.Domain.Entities
 {
     public class Usuario
     {
-        public Guid IdUsuario { get; set; }
+        public Guid Id { get; private set; }
 
-        public String NomeUsuario { get; set; }
+        public string Nome { get; private set; }
 
-        public String EmailUsuario { get; set; }
+        public string Email { get; private set; }
 
-        public Boolean Ativo { get; set; }
+        public bool Ativo { get; private set; }
 
         public Usuario(string nome, string email)
         {
@@ -24,16 +20,15 @@ namespace ITSM.Domain.Entities
             {
                 throw new ArgumentException("E-mail não pode ser vazio.");
             }
-            
-            IdUsuario = Guid.NewGuid();
-            NomeUsuario = nome;
-            EmailUsuario = email;
-            Ativo = true;
-
             if (!email.Contains("@"))
             {
                 throw new ArgumentException("E-mail inválido.");
             }
+
+            Id = Guid.NewGuid();
+            Nome = nome;
+            Email = email;
+            Ativo = true;
         }
 
         public void Desativar()
@@ -43,7 +38,7 @@ namespace ITSM.Domain.Entities
                 Ativo = false;
             } else
             {
-                throw new Exception("Usuário já está desativado.");
+                throw new InvalidOperationException("Usuário já está desativado.");
             }
         }
     }
